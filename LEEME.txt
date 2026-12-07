@@ -1,33 +1,85 @@
-CALENDARIO DE ADVIENTO PARA JOSHI — PRIMERA VERSIÓN
+THE JOSHI TIMES — CALENDARIO 3D
+================================
 
 ARCHIVOS
-- index.html: estructura de la caja y el libro.
-- styles.css: diseño visual y tamaños.
-- script.js: animaciones y funcionamiento.
-- regalos.js: contenido editable de cada día.
+--------
+index.html       Estructura de las escenas, libro, casillas y panel de regalo.
+styles.css       Apariencia, texturas, sombras, perspectiva y animaciones.
+script.js        Apertura de caja, casillas, regalos y controles de música.
+regalos.js       Configuración, posiciones y contenido editable de cada día.
+assets/
+  arbol-referencia.jpg  Imagen que compartiste como referencia visual del árbol.
 
-IMPORTANTE
-Esta es una primera versión funcional para probar la idea. Todavía hay que revisar el diseño en tu celular y ajustar posiciones/tamaños antes de publicarlo.
+CÓMO PROBARLO
+-------------
+1. Descargá y extraé el ZIP.
+2. Subí los archivos y la carpeta assets completa al repositorio calendario-joshi.
+3. En GitHub, reemplazá los archivos anteriores por estos.
+4. Esperá a que GitHub Pages actualice la página.
+5. Abrí la URL publicada y probá la caja y las casillas.
 
-CÓMO CAMBIAR UN REGALO
-Abrí regalos.js y buscá el número del día.
+IMPORTANTE SOBRE EL MODO DE PRUEBA
+----------------------------------
+En regalos.js, la opción testMode está en true.
+Esto permite abrir todos los días aunque todavía no haya llegado su fecha.
+Antes de compartir el calendario con Joshi, cambiá:
+
+  testMode: true
+
+por:
+
+  testMode: false
+
+Así se bloquearán las fechas futuras.
+
+CÓMO CAMBIAR LOS REGALOS
+------------------------
+Todo el contenido se modifica en REGALOS dentro de regalos.js.
+
 Ejemplo de texto:
-8: { tipo: "texto", titulo: "Para vos", contenido: "Tu mensaje..." }
+  8: { title: "Título", type: "text", content: "Tu mensaje" }
 
-Para una foto:
-8: { tipo: "imagen", titulo: "Una foto", url: "https://..." , contenido: "Un mensajito opcional" }
+Ejemplo de imagen:
+  9: { title: "Una foto", type: "image", src: "assets/foto.jpg", alt: "Descripción" }
 
-Para un video:
-8: { tipo: "video", titulo: "Un recuerdo", url: "https://...", contenido: "..." }
+Ejemplo de video:
+  10: { title: "Un video", type: "video", src: "assets/video.mp4" }
 
-Para un enlace:
-8: { tipo: "enlace", titulo: "Abrí esto", url: "https://...", contenido: "..." }
+Ejemplo de enlace:
+  11: { title: "Un enlace", type: "link", url: "https://ejemplo.com", label: "Abrir", content: "Texto" }
 
-Las imágenes y videos deben estar alojados en un enlace accesible desde internet.
+Para usar fotos o videos, subí esos archivos a la carpeta assets y escribí su ruta.
 
-MODO DE PRUEBA
-En regalos.js, MODO_PRUEBA está en true para que puedas abrir todos los días mientras revisamos.
-Antes de compartir el calendario, cambialo a false. Así solo se podrán abrir los días que ya llegaron según la fecha local del dispositivo.
+CÓMO CAMBIAR LAS POSICIONES
+---------------------------
+Las 24 posiciones están definidas manualmente en DOOR_LAYOUT dentro de regalos.js.
+x e y son porcentajes dentro de cada página. w y h controlan el tamaño.
+rotate permite una inclinación leve. No se usa una cuadrícula automática.
 
-ESTADO
-Los compartimientos abiertos y los clics se guardan solamente mientras la página está abierta. Al volver a entrar al enlace, se reinicia todo.
+MÚSICA
+------
+El reproductor usa el video de YouTube que compartiste:
+https://youtu.be/aAkMkVFwAoo
+
+La reproducción automática depende de las restricciones del navegador.
+El reproductor queda visible con controles porque YouTube puede exigir que el
+reproductor integrado sea visible y accesible. Si la reproducción no comienza
+al abrir la caja, tocá reproducir en el reproductor.
+
+LIMITACIONES QUE HAY QUE PROBAR
+-------------------------------
+- La imagen de referencia del árbol es vertical y se usa como arte de la página
+  izquierda; la composición final puede necesitar pequeños ajustes de recorte.
+- Las posiciones de las casillas son manuales y deberán revisarse visualmente
+  en el teléfono para asegurar que no cubran el árbol ni el texto.
+- Los navegadores móviles pueden variar la fluidez de las animaciones 3D.
+- La música de YouTube depende de conexión, disponibilidad del video y reglas
+  de reproducción del navegador.
+- La página requiere conexión a internet para cargar las fuentes de Google
+  Fonts y el reproductor de YouTube.
+
+PRIVACIDAD
+---------
+El repositorio de GitHub Pages actual es público. Los archivos, textos, imágenes
+y enlaces que subas al repositorio podrán ser vistos por otras personas que
+conozcan o encuentren el repositorio. No subas información privada.
