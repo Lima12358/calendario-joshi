@@ -1,0 +1,33 @@
+CALENDARIO DE ADVIENTO PARA JOSHI — PRIMERA VERSIÓN
+
+ARCHIVOS
+- index.html: estructura de la caja y el libro.
+- styles.css: diseño visual y tamaños.
+- script.js: animaciones y funcionamiento.
+- regalos.js: contenido editable de cada día.
+
+IMPORTANTE
+Esta es una primera versión funcional para probar la idea. Todavía hay que revisar el diseño en tu celular y ajustar posiciones/tamaños antes de publicarlo.
+
+CÓMO CAMBIAR UN REGALO
+Abrí regalos.js y buscá el número del día.
+Ejemplo de texto:
+8: { tipo: "texto", titulo: "Para vos", contenido: "Tu mensaje..." }
+
+Para una foto:
+8: { tipo: "imagen", titulo: "Una foto", url: "https://..." , contenido: "Un mensajito opcional" }
+
+Para un video:
+8: { tipo: "video", titulo: "Un recuerdo", url: "https://...", contenido: "..." }
+
+Para un enlace:
+8: { tipo: "enlace", titulo: "Abrí esto", url: "https://...", contenido: "..." }
+
+Las imágenes y videos deben estar alojados en un enlace accesible desde internet.
+
+MODO DE PRUEBA
+En regalos.js, MODO_PRUEBA está en true para que puedas abrir todos los días mientras revisamos.
+Antes de compartir el calendario, cambialo a false. Así solo se podrán abrir los días que ya llegaron según la fecha local del dispositivo.
+
+ESTADO
+Los compartimientos abiertos y los clics se guardan solamente mientras la página está abierta. Al volver a entrar al enlace, se reinicia todo.

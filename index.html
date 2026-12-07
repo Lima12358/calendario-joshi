@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8f1422">
+  <title>Un regalo para vos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="scene">
+    <section class="gift-cover" id="giftCover" aria-label="Regalo de Navidad">
+      <div class="gift-box" id="giftBox">
+        <div class="ribbon ribbon-vertical"></div>
+        <div class="ribbon ribbon-horizontal"></div>
+        <div class="bow" aria-hidden="true"><span></span><span></span><i></i></div>
+        <div class="cover-message">It's timeeeeeeeeeeeeeeeeeeeeeee</div>
+        <button class="open-gift" id="openGift" type="button" aria-label="Abrir regalo">Abrir regalo</button>
+      </div>
+      <p class="tap-hint">Tocá el regalo para abrirlo</p>
+    </section>
+
+    <section class="book-wrap hidden" id="bookWrap" aria-label="Calendario de Adviento">
+      <div class="book">
+        <div class="spine"></div>
+        <section class="page page-left">
+          <div class="snow-layer"></div>
+          <div class="tree-area">
+            <div class="tree-star">✦</div>
+            <div class="light-tree" aria-label="Árbol de Navidad formado por luces">
+              <span class="tree-row r1"></span><span class="tree-row r2"></span>
+              <span class="tree-row r3"></span><span class="tree-row r4"></span>
+              <span class="tree-row r5"></span><span class="tree-row r6"></span>
+              <span class="tree-row r7"></span><span class="tree-trunk"></span>
+            </div>
+          </div>
+          <div class="doors doors-left" id="doorsLeft"></div>
+        </section>
+        <section class="page page-right">
+          <div class="snow-layer"></div>
+          <div class="inside-message">Merry Christmas,<br><span>my love</span></div>
+          <div class="doors doors-right" id="doorsRight"></div>
+        </section>
+      </div>
+      <p class="book-hint">Elegí una ventanilla para descubrir tu sorpresa</p>
+    </section>
+  </main>
+
+  <dialog id="giftDialog" class="gift-dialog">
+    <button class="close-dialog" id="closeDialog" aria-label="Cerrar">×</button>
+    <div id="giftContent"></div>
+  </dialog>
+  <script src="regalos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
