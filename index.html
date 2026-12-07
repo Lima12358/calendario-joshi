@@ -3,159 +3,122 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#79070c">
-  <meta name="description" content="Un pequeño regalo de Adviento.">
-  <title>The Joshi Times — Advent Calendar</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#650b12">
+  <meta name="description" content="The Joshi Times — un calendario de Adviento interactivo">
+  <title>THE JOSHI TIMES · Advent Calendar</title>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div id="sparkleField" class="sparkle-field" aria-hidden="true"></div>
+
   <main id="experience" class="experience">
-    <div class="ambient-glow ambient-glow--one"></div>
-    <div class="ambient-glow ambient-glow--two"></div>
-
-    <!-- ESCENA 1: CAJA EXTERIOR -->
-    <section id="gift-scene" class="gift-scene" aria-label="Regalo navideño">
-      <div class="floating-title" aria-label="It's time">
-        <span>It's timeeeeeeeeeeeeeeeeeeeeeee</span>
+    <section id="giftScene" class="gift-scene" aria-label="Regalo navideño">
+      <div class="floating-title" aria-label="It's timeeeeeeeeeeeeeeeeeeeeeee">
+        It's timeeeeeeeeeeeeeeeeeeeeeee
       </div>
 
-      <div class="gift-stage">
-        <div class="gift-shadow"></div>
-        <button id="gift-box" class="gift-box" type="button" aria-label="Abrir el regalo. Se necesitan cuatro toques.">
-          <span class="box-side box-side--left"></span>
-          <span class="box-side box-side--right"></span>
-          <span class="box-base"></span>
-          <span class="box-lid">
-            <span class="lid-top"></span>
-            <span class="ribbon ribbon--lid ribbon--vertical"></span>
-            <span class="ribbon ribbon--lid ribbon--horizontal"></span>
-            <span class="bow">
-              <span class="bow-loop bow-loop--left"></span>
-              <span class="bow-loop bow-loop--right"></span>
-              <span class="bow-knot"></span>
-              <span class="bow-tail bow-tail--left"></span>
-              <span class="bow-tail bow-tail--right"></span>
-            </span>
+      <button id="giftBox" class="gift-box" type="button" aria-label="Tocar el regalo para abrirlo">
+        <span class="box-shadow"></span>
+        <span class="box-base">
+          <span class="box-front"></span>
+          <span class="box-side"></span>
+          <span class="box-ribbon-front"></span>
+          <span class="box-ribbon-side"></span>
+          <span class="box-ribbon-top"></span>
+        </span>
+        <span class="box-lid">
+          <span class="lid-top"></span>
+          <span class="lid-front"></span>
+          <span class="lid-side"></span>
+          <span class="lid-ribbon"></span>
+          <span class="bow">
+            <i class="bow-loop bow-left"></i>
+            <i class="bow-loop bow-right"></i>
+            <i class="bow-knot"></i>
+            <i class="bow-tail bow-tail-left"></i>
+            <i class="bow-tail bow-tail-right"></i>
           </span>
-          <span class="ribbon ribbon--body ribbon--vertical"></span>
-          <span class="ribbon ribbon--body ribbon--horizontal"></span>
-          <span class="box-inner-glow"></span>
-        </button>
-        <p id="gift-hint" class="gift-hint">Tocá el regalo para comenzar a abrirlo</p>
-        <div id="gift-progress" class="gift-progress" aria-live="polite">
-          <span class="progress-dot"></span><span class="progress-dot"></span><span class="progress-dot"></span><span class="progress-dot"></span>
-        </div>
-      </div>
-      <p class="scene-note">Un pequeño regalo de Navidad</p>
+        </span>
+        <span class="box-glint glint-a"></span>
+        <span class="box-glint glint-b"></span>
+      </button>
+      <p id="giftHint" class="gift-hint">Un pequeño regalo te está esperando · toca para descubrirlo</p>
     </section>
 
-    <!-- ESCENA 2: LIBRO ABIERTO -->
-    <section id="book-scene" class="book-scene" aria-label="Calendario de Adviento" hidden>
-      <div class="book-intro">
-        <span class="book-intro-line"></span>
-        <span>THE JOSHI TIMES · CHRISTMAS EDITION</span>
-        <span class="book-intro-line"></span>
-      </div>
+    <section id="bookScene" class="book-scene" aria-label="Libro de Adviento" hidden>
+      <header class="book-header">
+        <div class="book-brand">THE JOSHI TIMES</div>
+        <div class="book-subtitle">A little Christmas archive · December 2026</div>
+      </header>
 
-      <div class="book-perspective">
-        <div class="book-shadow"></div>
-        <div class="open-book" id="open-book">
-          <div class="page page--left">
-            <div class="page-paper-edge"></div>
-            <div class="page-texture"></div>
-            <div class="page-red-vignette"></div>
-            <div class="snowflake-layer snowflake-layer--left" aria-hidden="true"></div>
-
-            <div class="tree-art" aria-label="Árbol de Navidad formado por luces doradas">
-              <div class="tree-photo-glow"></div>
-              <img class="tree-reference" src="assets/arbol-referencia.jpg" alt="" draggable="false">
-              <div class="tree-twinkle tree-twinkle--a"></div>
-              <div class="tree-twinkle tree-twinkle--b"></div>
-              <div class="tree-twinkle tree-twinkle--c"></div>
-              <div class="tree-twinkle tree-twinkle--d"></div>
+      <div class="book-stage">
+        <div class="book-object" id="bookObject">
+          <div class="page-stack stack-left"></div>
+          <div class="page-stack stack-right"></div>
+          <div class="book-spread">
+            <div class="page page-left">
+              <div class="page-texture"></div>
+              <div class="page-inner-glow"></div>
+              <div class="snow-pattern"></div>
+              <div class="tree-scene">
+                <div class="tree-star">✦</div>
+                <div class="light-tree" aria-label="Árbol navideño formado por luces"></div>
+                <div class="tree-base"></div>
+                <div class="tree-caption">A little light for you</div>
+              </div>
+              <div class="page-number page-number-left">· 08 — 19 ·</div>
             </div>
-
-            <div class="page-label page-label--left">A LITTLE CHRISTMAS MAGIC</div>
-            <div class="sparkle-field sparkle-field--left" aria-hidden="true"></div>
-            <div class="doors-layer" id="doors-left" aria-label="Compartimentos del 8 al 19"></div>
-          </div>
-
-          <div class="book-spine">
-            <span class="spine-highlight"></span>
-            <span class="spine-shadow"></span>
-          </div>
-
-          <div class="page page--right">
-            <div class="page-paper-edge"></div>
-            <div class="page-texture"></div>
-            <div class="page-red-vignette"></div>
-            <div class="snowflake-layer snowflake-layer--right" aria-hidden="true"></div>
-
-            <div class="right-page-heading">
-              <span class="tiny-gold-star">✦</span>
-              <h1>Merry Christmas,<br><em>my love</em></h1>
-              <span class="heading-ornament"></span>
+            <div class="page page-right">
+              <div class="page-texture"></div>
+              <div class="page-inner-glow"></div>
+              <div class="snow-pattern"></div>
+              <div class="right-heading">A SEASON OF MAGIC</div>
+              <div class="christmas-phrase">Merry Christmas,<br>my love</div>
+              <div class="phrase-ornament">✧　❄　✧</div>
+              <div class="page-number page-number-right">· 20 — 31 ·</div>
             </div>
-
-            <div class="sparkle-field sparkle-field--right" aria-hidden="true"></div>
-            <div class="doors-layer" id="doors-right" aria-label="Compartimentos del 20 al 31"></div>
-            <div class="page-label page-label--right">OPEN A LITTLE MEMORY EACH DAY</div>
+            <div class="spine"></div>
+            <div id="doorLayer" class="door-layer" aria-label="Compartimentos del calendario"></div>
+            <div class="book-shine"></div>
           </div>
         </div>
       </div>
 
       <div class="book-footer">
-        <span>DECEMBER 8 — 31, 2026</span>
-        <span class="footer-star">✧</span>
-        <span>MADE WITH CHRISTMAS MAGIC</span>
+        <span class="footer-note">Open a little piece of Christmas, one day at a time</span>
+        <div class="music-controls" aria-label="Controles de música">
+          <button id="musicPlay" type="button" title="Pausar o reanudar" aria-label="Pausar o reanudar música">Ⅱ</button>
+          <button id="musicMute" type="button" title="Silenciar o activar sonido" aria-label="Silenciar música">♫</button>
+          <label class="volume-control" for="musicVolume">VOL
+            <input id="musicVolume" type="range" min="0" max="100" value="55">
+          </label>
+          <span id="musicStatus" class="music-status">Música lista</span>
+        </div>
       </div>
     </section>
-
-    <!-- PANEL DE REGALO: aparece sobre el libro al abrir una casilla -->
-    <div id="gift-modal" class="gift-modal" aria-hidden="true">
-      <div class="gift-modal-backdrop" data-close-gift="true"></div>
-      <article class="inner-gift" role="dialog" aria-modal="true" aria-labelledby="inner-gift-title">
-        <div class="inner-gift-paper">
-          <div class="paper-fiber paper-fiber--one"></div>
-          <div class="paper-fiber paper-fiber--two"></div>
-          <div class="paper-ornament paper-ornament--top">❧ ✧ ❧</div>
-          <div class="paper-border paper-border--outer"></div>
-          <div class="paper-border paper-border--inner"></div>
-          <div class="red-bow" aria-hidden="true">
-            <span class="red-bow-loop red-bow-loop--left"></span>
-            <span class="red-bow-loop red-bow-loop--right"></span>
-            <span class="red-bow-knot"></span>
-            <span class="red-bow-tail red-bow-tail--left"></span>
-            <span class="red-bow-tail red-bow-tail--right"></span>
-          </div>
-          <div class="shooting-star" aria-hidden="true"><span></span></div>
-          <div class="gift-content">
-            <p class="gift-day-label" id="gift-day-label">A LITTLE GIFT · DAY 8</p>
-            <h2 id="inner-gift-title">A little surprise</h2>
-            <div id="gift-content-body" class="gift-content-body"></div>
-          </div>
-          <div class="paper-ornament paper-ornament--bottom">✧ ❧ ✧</div>
-          <button id="close-gift" class="close-gift" type="button" aria-label="Cerrar regalo">✕</button>
-        </div>
-      </article>
-    </div>
-
-    <!-- Controles discretos del reproductor. El reproductor permanece visible para respetar el uso del embed de YouTube. -->
-    <aside class="music-dock" aria-label="Controles de música">
-      <div class="music-dock-label"><span class="music-note">♫</span><span>Christmas soundtrack</span></div>
-      <div id="youtube-player" class="youtube-player"></div>
-      <div class="music-controls">
-        <button id="music-toggle" type="button">Pausar</button>
-        <button id="music-mute" type="button">Silenciar</button>
-      </div>
-      <p id="music-status" class="music-status">La música comenzará al abrir el regalo.</p>
-    </aside>
-
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </main>
+
+  <div id="giftModal" class="gift-modal" hidden>
+    <div class="modal-backdrop" data-close="true"></div>
+    <article class="inner-gift" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+      <div class="paper-layer paper-layer-back"></div>
+      <div class="paper-layer paper-layer-front"></div>
+      <div class="gift-corner-star">✧</div>
+      <div class="red-bow" aria-hidden="true"><i></i><b></b><em></em></div>
+      <div class="shooting-star" aria-hidden="true">✦</div>
+      <button id="closeGift" class="close-gift" type="button" aria-label="Cerrar regalo">×</button>
+      <div class="gift-content">
+        <div class="gift-kicker">THE JOSHI TIMES · DAILY DISCOVERY</div>
+        <h2 id="giftTitle">A little surprise</h2>
+        <div id="giftBody" class="gift-body"></div>
+      </div>
+      <div class="gift-bottom-mark">✧ MADE WITH CHRISTMAS MAGIC ✧</div>
+    </article>
+  </div>
+
+  <div id="youtubePlayer" class="youtube-player" aria-hidden="true"></div>
   <script src="regalos.js"></script>
   <script src="script.js"></script>
 </body>

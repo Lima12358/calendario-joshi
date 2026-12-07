@@ -1,85 +1,64 @@
-THE JOSHI TIMES — CALENDARIO 3D
-================================
+THE JOSHI TIMES — INSTRUCCIONES
 
 ARCHIVOS
---------
-index.html       Estructura de las escenas, libro, casillas y panel de regalo.
-styles.css       Apariencia, texturas, sombras, perspectiva y animaciones.
-script.js        Apertura de caja, casillas, regalos y controles de música.
-regalos.js       Configuración, posiciones y contenido editable de cada día.
-assets/
-  arbol-referencia.jpg  Imagen que compartiste como referencia visual del árbol.
+- index.html: estructura de la experiencia.
+- estilos.css: estética, texturas, perspectiva, animaciones y adaptación a celulares.
+- script.js: funcionamiento, fechas, aperturas, música y estados.
+- regalos.js: contenido editable de los 24 regalos.
 
-CÓMO PROBARLO
--------------
-1. Descargá y extraé el ZIP.
-2. Subí los archivos y la carpeta assets completa al repositorio calendario-joshi.
-3. En GitHub, reemplazá los archivos anteriores por estos.
-4. Esperá a que GitHub Pages actualice la página.
-5. Abrí la URL publicada y probá la caja y las casillas.
+IMPORTANTE SOBRE LOS ARCHIVOS DEL REPOSITORIO
+Este paquete está preparado para subir los archivos directamente a la raíz del repositorio
+calendario-joshi. No hace falta crear una carpeta "assets".
 
-IMPORTANTE SOBRE EL MODO DE PRUEBA
-----------------------------------
-En regalos.js, la opción testMode está en true.
-Esto permite abrir todos los días aunque todavía no haya llegado su fecha.
-Antes de compartir el calendario con Joshi, cambiá:
+La imagen de referencia debe permanecer en la raíz del repositorio con este nombre EXACTO:
+árbol-referencia.jpg
 
-  testMode: true
+El código ya busca la imagen con ese nombre y en esa ubicación. Si el nombre tiene otra
+acentuación, mayúsculas o está dentro de una carpeta, el fondo no podrá encontrarla.
 
-por:
+CÓMO SUBIR DESDE EL CELULAR
+1. Descargá este ZIP y extraé su contenido en el teléfono.
+2. Entrá al repositorio calendario-joshi.
+3. Elegí "Agregar archivo" → "Subir archivos".
+4. Seleccioná estos cinco archivos: index.html, estilos.css, script.js, regalos.js y LEEME.txt.
+5. Confirmá la carga con el botón verde "Confirmar cambios".
+6. Si GitHub pregunta si querés reemplazar index.html, estilos.css, script.js o regalos.js,
+   aceptá: son las versiones nuevas.
+7. No borres la imagen árbol-referencia.jpg que ya está en la raíz.
 
-  testMode: false
+EDICIÓN DE REGALOS
+Abrí regalos.js y buscá el número del día (8 al 31). Cambiá el título y el contenido.
+Podés usar HTML sencillo:
+- Texto: <p>Tu mensaje</p>
+- Foto: <img src="foto.jpg" alt="Descripción">
+- Audio: <audio controls src="audio.mp3"></audio>
+- Video: <video controls src="video.mp4"></video>
+- Enlace: <a href="https://..." target="_blank" rel="noopener">Abrir</a>
 
-Así se bloquearán las fechas futuras.
+Si usás fotos, audios o videos propios, subí esos archivos a la raíz del repositorio y
+escribí el nombre exacto en el src. No uses rutas a carpetas que no existan.
 
-CÓMO CAMBIAR LOS REGALOS
-------------------------
-Todo el contenido se modifica en REGALOS dentro de regalos.js.
+MODO DE PRUEBA
+En regalos.js está:
+window.CALENDAR_TEST_MODE = true;
 
-Ejemplo de texto:
-  8: { title: "Título", type: "text", content: "Tu mensaje" }
+Así se pueden probar todas las fechas. Antes de compartirlo definitivamente, cambiá true
+por false. En modo normal, solo se habilitan las fechas anteriores y la fecha actual
+de diciembre de 2026, según la hora de Argentina.
 
-Ejemplo de imagen:
-  9: { title: "Una foto", type: "image", src: "assets/foto.jpg", alt: "Descripción" }
-
-Ejemplo de video:
-  10: { title: "Un video", type: "video", src: "assets/video.mp4" }
-
-Ejemplo de enlace:
-  11: { title: "Un enlace", type: "link", url: "https://ejemplo.com", label: "Abrir", content: "Texto" }
-
-Para usar fotos o videos, subí esos archivos a la carpeta assets y escribí su ruta.
-
-CÓMO CAMBIAR LAS POSICIONES
----------------------------
-Las 24 posiciones están definidas manualmente en DOOR_LAYOUT dentro de regalos.js.
-x e y son porcentajes dentro de cada página. w y h controlan el tamaño.
-rotate permite una inclinación leve. No se usa una cuadrícula automática.
+APERTURAS Y REINICIO
+- La caja necesita cuatro toques.
+- Cada compartimento necesita tres toques para romperse.
+- Una vez abierto, podés tocarlo nuevamente para volver a ver el regalo.
+- Al recargar o volver a entrar, el calendario se reinicia y las puertas vuelven a cerrarse.
 
 MÚSICA
-------
-El reproductor usa el video de YouTube que compartiste:
-https://youtu.be/aAkMkVFwAoo
+Se usa el reproductor integrado de YouTube para la canción indicada. El navegador puede
+bloquear el inicio automático o exigir que se active el sonido desde el control. La canción
+no está descargada ni alojada en el repositorio. YouTube puede mostrar su marca o anuncios.
 
-La reproducción automática depende de las restricciones del navegador.
-El reproductor queda visible con controles porque YouTube puede exigir que el
-reproductor integrado sea visible y accesible. Si la reproducción no comienza
-al abrir la caja, tocá reproducir en el reproductor.
-
-LIMITACIONES QUE HAY QUE PROBAR
--------------------------------
-- La imagen de referencia del árbol es vertical y se usa como arte de la página
-  izquierda; la composición final puede necesitar pequeños ajustes de recorte.
-- Las posiciones de las casillas son manuales y deberán revisarse visualmente
-  en el teléfono para asegurar que no cubran el árbol ni el texto.
-- Los navegadores móviles pueden variar la fluidez de las animaciones 3D.
-- La música de YouTube depende de conexión, disponibilidad del video y reglas
-  de reproducción del navegador.
-- La página requiere conexión a internet para cargar las fuentes de Google
-  Fonts y el reproductor de YouTube.
-
-PRIVACIDAD
----------
-El repositorio de GitHub Pages actual es público. Los archivos, textos, imágenes
-y enlaces que subas al repositorio podrán ser vistos por otras personas que
-conozcan o encuentren el repositorio. No subas información privada.
+NOTA DE PRUEBAS
+El código incluye las animaciones y el diseño responsive, pero esta entrega no fue comprobada
+visualmente en un navegador Android. Después de subirla, hay que abrir la página y revisar
+la caja, el libro, las casillas, los regalos y el reproductor. Si algo se ve distinto en el
+teléfono, se corrige sobre esta versión.
